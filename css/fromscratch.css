@@ -1,0 +1,52 @@
+body{
+    background-color: grey;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: medium;
+    font-weight: bold;
+    color: black;
+
+}
+
+.poster1{
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+    width: auto;
+    height: 500px
+    
+    
+}
+.poster2{
+    display: block;
+    width: auto;
+    height: 500px;
+}
+.poster3{
+    display: block;
+    width: auto;
+    height: 500px;
+    margin-right: auto;
+    margin-left: auto;
+}
+.lists {
+    background-color: lightblue;
+    padding: 20px;
+}
+
+.posters {
+    display: block;
+    background-color: lightgreen;
+    padding: 20px;
+}
+
+.video {
+    display: block;
+    background-color: lightpink;
+    padding: 20px;
+}
+
+.graph{
+    max-width: 45%;
+    margin: 0 auto;
+}
+

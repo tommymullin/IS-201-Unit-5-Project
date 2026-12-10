@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock Paper Scissors</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: #172238;
+      color: #f8f4eb;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    main {
+      width: min(100%, 36rem);
+      padding: clamp(1rem, 5vw, 3rem);
+      border: 1px solid #53617a;
+      border-radius: 1.5rem;
+      background: #22314b;
+    }
+    h1 { margin: 0; font-size: clamp(1.65rem, 6vw, 2.6rem); }
+    .scoreboard, .choices {
+      display: grid;
+      gap: .6rem;
+      margin: 1.5rem 0;
+    }
+    .scoreboard { grid-template-columns: repeat(2, 1fr); }
+    .scoreboard div { padding: .75rem; border-radius: .75rem; background: #172238; }
+    .scoreboard dd { margin: 0; color: #ffd585; font-size: 2rem; font-weight: 700; }
+    .choices { grid-template-columns: repeat(3, 1fr); }
+    button {
+      padding: .7rem .35rem;
+      border: 1px solid transparent;
+      border-radius: .65rem;
+      background: #ffd585;
+      color: #172238;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover:enabled { background: #ffe8b6; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    button:disabled { opacity: .55; cursor: default; }
+    #reset { padding-inline: 1rem; }
+    #result { min-height: 3em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rock Paper Scissors</h1>
+    <p>First to 5 wins.</p>
+
+    <dl class="scoreboard">
+      <div><dt>You</dt><dd id="player-score">0</dd></div>
+      <div><dt>Computer</dt><dd id="computer-score">0</dd></div>
+    </dl>
+
+    <p>Click Rock, Paper, or Scissors.</p>
+    <div class="choices">
+      <button type="button" data-choice="Rock">Rock</button>
+      <button type="button" data-choice="Paper">Paper</button>
+      <button type="button" data-choice="Scissors">Scissors</button>
+    </div>
+
+    <p id="result" role="status"></p>
+    <button type="button" id="reset" hidden>Play again</button>
+  </main>
+  <script>
+    const winningScore = 5;
+    const beats = { Rock: 'Scissors', Paper: 'Rock', Scissors: 'Paper' };
+    const choices = Object.keys(beats);
+    const choiceButtons = document.querySelectorAll('[data-choice]');
+    const playerScoreDisplay = document.getElementById('player-score');
+    const computerScoreDisplay = document.getElementById('computer-score');
+    const result = document.getElementById('result');
+    const reset = document.getElementById('reset');
+    let playerScore = 0;
+    let computerScore = 0;
+
+    choiceButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const playerChoice = button.dataset.choice;
+        const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+        let outcome = 'Tie!';
+
+        if (beats[playerChoice] === computerChoice) {
+          playerScore++;
+          outcome = 'You win the round!';
+        } else if (playerChoice !== computerChoice) {
+          computerScore++;
+          outcome = 'Computer wins the round!';
+        }
+
+        playerScoreDisplay.textContent = playerScore;
+        computerScoreDisplay.textContent = computerScore;
+
+        const matchOver = playerScore === winningScore || computerScore === winningScore;
+        if (matchOver) {
+          outcome = playerScore === winningScore ? 'You win the match!' : 'Computer wins the match!';
+        }
+        result.textContent = `You picked ${playerChoice}. Computer picked ${computerChoice}. ${outcome}`;
+
+        if (matchOver) {
+          choiceButtons.forEach((choiceButton) => { choiceButton.disabled = true; });
+          reset.hidden = false;
+          reset.focus();
+        }
+      });
+    });
+
+    reset.addEventListener('click', () => {
+      playerScore = 0;
+      computerScore = 0;
+      playerScoreDisplay.textContent = 0;
+      computerScoreDisplay.textContent = 0;
+      result.textContent = '';
+      choiceButtons.forEach((button) => { button.disabled = false; });
+      reset.hidden = true;
+      choiceButtons[0].focus();
+    });
+  </script>
+</body>
+</html>
