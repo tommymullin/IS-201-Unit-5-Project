@@ -54,7 +54,7 @@
 <body>
   <main>
     <h1>Rock Paper Scissors</h1>
-    <p>First to 5 wins.</p>
+    <p>First to 7 wins.</p>
 
     <dl class="scoreboard">
       <div><dt>You</dt><dd id="player-score">0</dd></div>
@@ -72,7 +72,7 @@
     <button type="button" id="reset" hidden>Play again</button>
   </main>
   <script>
-    const winningScore = 5;
+    const winningScore = 7;
     const beats = { Rock: 'Scissors', Paper: 'Rock', Scissors: 'Paper' };
     const choices = Object.keys(beats);
     const choiceButtons = document.querySelectorAll('[data-choice]');
